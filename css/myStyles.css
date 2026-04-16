@@ -1,0 +1,143 @@
+body {
+    background: linear-gradient(to bottom, #fdf7ff, #f8f4ff, #f6f9ff);
+    color: #2f2a44;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3 {
+    text-align: center;
+    color: #d63384;
+}
+
+p, li {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.nav-box {
+    background-color: #ffffff;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #cdb4ff;
+    box-shadow: 0 2px 8px rgba(141, 110, 255, 0.08);
+}
+
+.nav-box a {
+    color: #7b2cbf;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 12px;
+}
+
+.nav-box a:hover {
+    color: #d63384;
+}
+
+.hero-box {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(to right, #f9d8ff, #e0c3fc, #d7e3ff);
+    border-bottom: 2px solid #cdb4ff;
+}
+
+.hero-box h1 {
+    color: #7b2cbf;
+    font-size: 52px;
+    margin-bottom: 10px;
+}
+
+.content-box,
+.gallery-box,
+.video-box,
+.footer-box,
+.tableau-box {
+    width: 80%;
+    margin: 40px auto;
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 2px solid #d6c2ff;
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(155, 140, 255, 0.12);
+}
+
+.content-box ol {
+    display: inline-block;
+    text-align: left;
+    margin: 20px auto;
+    padding-left: 30px;
+    color: #5a189a;
+}
+
+.content-box ul {
+    margin-top: 8px;
+    margin-bottom: 20px;
+    padding-left: 25px;
+    color: #2f2a44;
+}
+
+.content-box li {
+    margin-bottom: 10px;
+}
+
+.card-box {
+    text-align: center;
+    margin: 35px auto;
+    padding: 20px;
+    background: linear-gradient(to bottom, #ffffff, #fdf8ff);
+    border-radius: 18px;
+    width: 70%;
+    border: 2px solid #e5d5ff;
+    box-shadow: 0 8px 20px rgba(214, 51, 132, 0.10);
+}
+
+.card-box h3 {
+    color: #7b2cbf;
+}
+
+.card-box img {
+    width: 260px;
+    max-width: 100%;
+    border-radius: 14px;
+    border: 3px solid #cdb4ff;
+    display: block;
+    margin: 15px auto;
+}
+
+.video-wrap {
+    text-align: center;
+}
+
+.video-wrap iframe {
+    max-width: 100%;
+    border: 3px solid #cdb4ff;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(123, 44, 191, 0.15);
+}
+
+.tableauPlaceholder {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.tableauViz {
+    margin: 0 auto;
+}
+
+.footer-box {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.footer-box a {
+    color: #7b2cbf;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.footer-box a:hover {
+    color: #d63384;
+}

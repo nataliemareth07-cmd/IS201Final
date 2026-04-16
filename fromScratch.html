@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natalie's Hobbies</title>
+    <link rel="stylesheet" href="css/myStyles.css">
+</head>
+<body>
+    <div class="nav-box">
+        <a href="#top">Top of Page</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#video">Video</a>
+        <a href="#tableau">Tableau Graph</a>
+        <a href="ai.html">Game Page</a>
+        <a href="index.html">Professional Page</a>
+    </div>
+
+    <div class="hero-box" id="top">
+        <h1>My Favorite Hobbies</h1>
+    </div>
+
+    <div class="content-box" id="hobbies">
+        <h2>Top 3 Hobbies</h2>
+        <ol>
+            <li>
+                Pottery
+                <ul>
+                    <li>I love painting pottery because it is relaxing.</li>
+                    <li>Pottery is an amazing creative outlet.</li>
+                    <li>It's great because you can make fun pieces and you get to keep them.</li>
+                </ul>
+            </li>
+            <li>
+                Tennis 
+                <ul>
+                    <li>It's good exercise.</li>
+                    <li>Fun to play with friends!</li>
+                    <li>It gets me outside to enjoy the beautiful weather!</li>
+                </ul>
+            </li>
+            <li>
+                Esthetics
+                <ul>
+                    <li>It is such a relaxing job.</li>
+                    <li>I love learning about skincare!</li>
+                    <li>Esthetics is a great way to serve others and help clients feel confident.</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="gallery-box">
+        <h2>My Hobby Gallery</h2>
+
+        <div class="card-box">
+            <h3>Pottery</h3>
+            <img src="assets/img/pottery.jpg" alt="Pottery hobby image">
+        </div>
+
+        <div class="card-box">
+            <h3>Tennis</h3>
+            <img src="assets/img/tennis.jpg" alt="Tennis hobby image">
+        </div>
+
+        <div class="card-box">
+            <h3>Esthetics</h3>
+            <img src="assets/img/esthetics.jpg" alt="Esthetics hobby image">
+        </div>
+    </div>
+
+    <div class="video-box" id="video">
+        <h2>Esthetics Video</h2>
+        <div class="video-wrap">
+            <iframe width="560" height="315"
+                src="https://www.youtube.com/embed/EjUogtGuvMU?si=RJw6b5epd7l3JFYz"
+                title="YouTube video player"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <div class="tableau-box" id="tableau">
+        <h2>Esthetics Products Tableau Graph</h2>
+
+        <div class="tableauPlaceholder" id="viz1744831200000" style="position: relative;">
+            <noscript>
+                <a href="#">
+                    <img alt="Skincare Product Dashboard"
+                         src="https://public.tableau.com/static/images/Sk/SkincareProductDashboard/Story/1.png"
+                         style="border: none;">
+                </a>
+            </noscript>
+            <object class="tableauViz" style="display:none;">
+                <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+                <param name="embed_code_version" value="3">
+                <param name="site_root" value="">
+                <param name="name" value="SkincareProductDashboard/Story">
+                <param name="tabs" value="no">
+                <param name="toolbar" value="yes">
+                <param name="static_image" value="https://public.tableau.com/static/images/Sk/SkincareProductDashboard/Story/1.png">
+                <param name="animate_transition" value="yes">
+                <param name="display_static_image" value="yes">
+                <param name="display_spinner" value="yes">
+                <param name="display_overlay" value="yes">
+                <param name="display_count" value="yes">
+                <param name="language" value="en-US">
+            </object>
+        </div>
+
+        <script type="text/javascript">
+            var divElement = document.getElementById('viz1744831200000');
+            var vizElement = divElement.getElementsByTagName('object')[0];
+            vizElement.style.width = '100%';
+            vizElement.style.height = '700px';
+            var scriptElement = document.createElement('script');
+            scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+            vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        </script>
+    </div>
+
+    <div class="footer-box">
+        <p><a href="#top">Back to Top</a></p>
+        <p><a href="ai.html">Go to Connect Four Game</a></p>
+    </div>
+</body>
+</html>

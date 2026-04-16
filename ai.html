@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect Four</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg1: #ffeaf4;
+      --bg2: #eaf6ff;
+      --card: rgba(255, 255, 255, 0.96);
+      --text: #43364d;
+      --muted: #7d7187;
+      --pink: #ec8fb3;
+      --pink-dark: #d96a97;
+      --yellow: #ffd65c;
+      --yellow-dark: #e4b92f;
+      --board: #7db7ff;
+      --board-dark: #5c9cf1;
+      --hole: #f8fbff;
+      --shadow: 0 18px 40px rgba(120, 100, 140, 0.18);
+      --select: #fdf4fa;
+      --select-border: #efcfe0;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #ffdce9 0%, transparent 30%),
+        radial-gradient(circle at bottom right, #dff2ff 0%, transparent 30%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 900px;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin: 8px 0 18px;
+    }
+
+    .picker-wrap {
+      background: var(--select);
+      border: 1px solid var(--select-border);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .picker-title {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .emoji-option {
+      border: 2px solid transparent;
+      background: white;
+      border-radius: 18px;
+      padding: 12px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .emoji-option:hover {
+      transform: translateY(-2px);
+      border-color: #ecc7da;
+      background: #fffafd;
+    }
+
+    .emoji-option.selected {
+      border-color: var(--pink-dark);
+      background: #fff1f7;
+    }
+
+    .top-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .info-box {
+      background: white;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid #ebdbe8;
+    }
+
+    .info-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .status {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 18px;
+      min-height: 26px;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      background: linear-gradient(180deg, var(--board), var(--board-dark));
+      padding: 14px;
+      border-radius: 24px;
+      box-shadow: inset 0 6px 12px rgba(255,255,255,0.2);
+    }
+
+    .cell {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: none;
+      border-radius: 50%;
+      background: var(--hole);
+      cursor: pointer;
+      box-shadow: inset 0 3px 8px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cell.available:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+    }
+
+    .piece {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #f4edf9 72%);
+      box-shadow: inset 0 2px 5px rgba(255,255,255,0.7);
+    }
+
+    .piece.drop {
+      animation: dropPiece 0.35s ease forwards;
+    }
+
+    @keyframes dropPiece {
+      from {
+        transform: translateY(-220px) scale(0.9);
+        opacity: 0.5;
+      }
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--pink), #f6aac8);
+      color: white;
+    }
+
+    .secondary-btn {
+      background: linear-gradient(135deg, #f8e68d, #ffe8a8);
+      color: #6c5622;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      color: #7a5ea3;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      border-radius: 28px;
+      padding: 20px;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .popup {
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 35px rgba(120, 100, 140, 0.18);
+    }
+
+    .popup h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .popup p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .popup-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 700px) {
+      .top-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .emoji-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .board {
+        gap: 6px;
+        padding: 10px;
+      }
+
+      .piece {
+        font-size: 1.3rem;
+      }
+
+      .app {
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .top-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .emoji-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .emoji-option {
+        font-size: 1.4rem;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Connect Four</h1>
+    <div class="subtitle">Pick your emoji, play the computer, and connect four.</div>
+
+    <div class="picker-wrap">
+      <div class="picker-title">Choose your piece</div>
+      <div class="emoji-grid" id="emojiGrid"></div>
+    </div>
+
+    <div class="top-bar">
+      <div class="info-box">
+        <div class="info-label">You</div>
+        <div class="info-value" id="playerPiece">💖</div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">Computer</div>
+        <div class="info-value" id="computerPiece">⭐</div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">Your Score</div>
+        <div class="info-value" id="playerScore">0</div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">Computer Score</div>
+        <div class="info-value" id="computerScore">0</div>
+      </div>
+    </div>
+
+    <div class="status" id="status">Pick an emoji to start.</div>
+
+    <div class="board" id="board"></div>
+
+    <div class="controls">
+      <button class="btn primary-btn" id="newGameBtn">New Round</button>
+      <button class="btn secondary-btn" id="resetBtn">Reset Scores</button>
+    </div>
+
+    <a href="fromScratch.html" class="back-link">Back to Scratch Page</a>
+
+    <div class="overlay" id="overlay">
+      <div class="popup">
+        <h2 id="popupTitle">Game Over</h2>
+        <p id="popupMessage">Would you like to play again?</p>
+        <div class="popup-buttons">
+          <button class="btn primary-btn" id="playAgainBtn">Play Again</button>
+          <button class="btn secondary-btn" id="endGameBtn">End Game</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rows = 6;
+    const cols = 7;
+
+    const emojiChoices = [
+      "💖", "⭐", "🦋", "🌸", "🍒",
+      "🌈", "🧁", "🍓", "🐸", "🫧",
+      "🍉", "☀️", "🌼", "🍀", "🎀",
+      "🪩", "🐥", "🍇", "🌙", "🐬"
+    ];
+
+    let board = [];
+    let gameOver = false;
+    let isThinking = false;
+
+    let playerEmoji = "💖";
+    let computerEmoji = "⭐";
+
+    let playerScore = 0;
+    let computerScore = 0;
+
+    let playerStartsNext = true;
+    let currentTurn = "player";
+    let gameReady = false;
+
+    const emojiGrid = document.getElementById("emojiGrid");
+    const boardElement = document.getElementById("board");
+    const statusText = document.getElementById("status");
+    const playerPieceText = document.getElementById("playerPiece");
+    const computerPieceText = document.getElementById("computerPiece");
+    const playerScoreText = document.getElementById("playerScore");
+    const computerScoreText = document.getElementById("computerScore");
+
+    const newGameBtn = document.getElementById("newGameBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const overlay = document.getElementById("overlay");
+    const popupTitle = document.getElementById("popupTitle");
+    const popupMessage = document.getElementById("popupMessage");
+    const playAgainBtn = document.getElementById("playAgainBtn");
+    const endGameBtn = document.getElementById("endGameBtn");
+
+    function buildEmojiPicker() {
+      emojiGrid.innerHTML = "";
+
+      emojiChoices.forEach(emoji => {
+        const btn = document.createElement("button");
+        btn.className = "emoji-option";
+        btn.textContent = emoji;
+        btn.addEventListener("click", () => setEmojiChoice(emoji));
+        emojiGrid.appendChild(btn);
+      });
+
+      updateSelectedEmojiUI();
+    }
+
+    function updateSelectedEmojiUI() {
+      const buttons = document.querySelectorAll(".emoji-option");
+      buttons.forEach(btn => {
+        btn.classList.toggle("selected", btn.textContent === playerEmoji);
+      });
+    }
+
+    function setEmojiChoice(chosenEmoji) {
+      playerEmoji = chosenEmoji;
+
+      const remaining = emojiChoices.filter(emoji => emoji !== chosenEmoji);
+      computerEmoji = remaining[Math.floor(Math.random() * remaining.length)];
+
+      playerPieceText.textContent = playerEmoji;
+      computerPieceText.textContent = computerEmoji;
+
+      updateSelectedEmojiUI();
+      gameReady = true;
+      startRound();
+    }
+
+    function startRound() {
+      if (!gameReady) return;
+
+      board = Array.from({ length: rows }, () => Array(cols).fill(""));
+      boardElement.innerHTML = "";
+      gameOver = false;
+      isThinking = false;
+      hideOverlay();
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const cell = document.createElement("button");
+          cell.classList.add("cell");
+          cell.dataset.row = r;
+          cell.dataset.col = c;
+          cell.addEventListener("click", () => handlePlayerMove(c));
+          boardElement.appendChild(cell);
+        }
+      }
+
+      currentTurn = playerStartsNext ? "player" : "computer";
+      statusText.textContent = currentTurn === "player"
+        ? "You go first this round."
+        : "Computer goes first this round.";
+
+      highlightAvailableColumns();
+
+      if (currentTurn === "computer") {
+        setTimeout(computerMove, 700);
+      }
+
+      playerStartsNext = !playerStartsNext;
+    }
+
+    function getCell(row, col) {
+      return document.querySelector(`.cell[data-row="${row}"][data-col="${col}"]`);
+    }
+
+    function getOpenRow(col) {
+      for (let r = rows - 1; r >= 0; r--) {
+        if (board[r][col] === "") return r;
+      }
+      return -1;
+    }
+
+    function clearAvailable() {
+      document.querySelectorAll(".cell").forEach(cell => {
+        cell.classList.remove("available");
+      });
+    }
+
+    function highlightAvailableColumns() {
+      clearAvailable();
+
+      if (gameOver || currentTurn !== "player" || isThinking) return;
+
+      for (let c = 0; c < cols; c++) {
+        const row = getOpenRow(c);
+        if (row !== -1) {
+          const cell = getCell(row, c);
+          if (cell) cell.classList.add("available");
+        }
+      }
+    }
+
+    function createPiece(emoji, animate = false) {
+      const piece = document.createElement("div");
+      piece.classList.add("piece");
+      piece.textContent = emoji;
+
+      if (animate) {
+        piece.classList.add("drop");
+      }
+
+      return piece;
+    }
+
+    function placePiece(row, col, owner, animate = true) {
+      const emoji = owner === "player" ? playerEmoji : computerEmoji;
+      board[row][col] = owner;
+
+      const cell = getCell(row, col);
+      if (!cell) return;
+
+      cell.innerHTML = "";
+      cell.appendChild(createPiece(emoji, animate));
+    }
+
+    function handlePlayerMove(col) {
+      if (!gameReady || gameOver || isThinking || currentTurn !== "player") return;
+
+      const row = getOpenRow(col);
+      if (row === -1) return;
+
+      clearAvailable();
+      placePiece(row, col, "player", true);
+
+      if (checkWinner(row, col, "player")) {
+        gameOver = true;
+        playerScore++;
+        playerScoreText.textContent = playerScore;
+        statusText.textContent = "You win!";
+        showOverlay("You Win!", "Nice job! Want to play another round?");
+        return;
+      }
+
+      if (isBoardFull()) {
+        gameOver = true;
+        statusText.textContent = "It's a draw!";
+        showOverlay("It's a Draw!", "That round ended in a tie.");
+        return;
+      }
+
+      currentTurn = "computer";
+      statusText.textContent = "Computer is thinking...";
+      setTimeout(computerMove, 700);
+    }
+
+    function computerMove() {
+      if (gameOver) return;
+      isThinking = true;
+
+      let col = findWinningMove("computer");
+
+      if (col === -1) {
+        col = findWinningMove("player");
+      }
+
+      if (col === -1) {
+        const validCols = [];
+        for (let c = 0; c < cols; c++) {
+          if (getOpenRow(c) !== -1) validCols.push(c);
+        }
+        col = validCols[Math.floor(Math.random() * validCols.length)];
+      }
+
+      const row = getOpenRow(col);
+      placePiece(row, col, "computer", true);
+
+      if (checkWinner(row, col, "computer")) {
+        gameOver = true;
+        computerScore++;
+        computerScoreText.textContent = computerScore;
+        statusText.textContent = "Computer wins!";
+        isThinking = false;
+        showOverlay("Computer Wins!", "Want to try another round?");
+        return;
+      }
+
+      if (isBoardFull()) {
+        gameOver = true;
+        statusText.textContent = "It's a draw!";
+        isThinking = false;
+        showOverlay("It's a Draw!", "That round ended in a tie.");
+        return;
+      }
+
+      currentTurn = "player";
+      statusText.textContent = "Your turn.";
+      isThinking = false;
+      highlightAvailableColumns();
+    }
+
+    function findWinningMove(owner) {
+      for (let c = 0; c < cols; c++) {
+        const r = getOpenRow(c);
+        if (r === -1) continue;
+
+        board[r][c] = owner;
+        const wins = checkWinner(r, c, owner);
+        board[r][c] = "";
+
+        if (wins) return c;
+      }
+      return -1;
+    }
+
+    function isBoardFull() {
+      return board.every(row => row.every(cell => cell !== ""));
+    }
+
+    function checkWinner(row, col, owner) {
+      const directions = [
+        [0, 1],
+        [1, 0],
+        [1, 1],
+        [1, -1]
+      ];
+
+      for (const [dr, dc] of directions) {
+        let count = 1;
+        count += countDirection(row, col, dr, dc, owner);
+        count += countDirection(row, col, -dr, -dc, owner);
+        if (count >= 4) return true;
+      }
+
+      return false;
+    }
+
+    function countDirection(row, col, dr, dc, owner) {
+      let count = 0;
+      let r = row + dr;
+      let c = col + dc;
+
+      while (
+        r >= 0 &&
+        r < rows &&
+        c >= 0 &&
+        c < cols &&
+        board[r][c] === owner
+      ) {
+        count++;
+        r += dr;
+        c += dc;
+      }
+
+      return count;
+    }
+
+    function showOverlay(title, message) {
+      popupTitle.textContent = title;
+      popupMessage.textContent = message;
+      overlay.classList.add("show");
+    }
+
+    function hideOverlay() {
+      overlay.classList.remove("show");
+    }
+
+    function resetScores() {
+      playerScore = 0;
+      computerScore = 0;
+      playerScoreText.textContent = "0";
+      computerScoreText.textContent = "0";
+      playerStartsNext = true;
+      statusText.textContent = "Pick an emoji to start.";
+      boardElement.innerHTML = "";
+      gameReady = false;
+      hideOverlay();
+    }
+
+    newGameBtn.addEventListener("click", startRound);
+    resetBtn.addEventListener("click", resetScores);
+    playAgainBtn.addEventListener("click", startRound);
+    endGameBtn.addEventListener("click", () => {
+      hideOverlay();
+      statusText.textContent = "Game ended. Pick an emoji or start a new round anytime.";
+      gameOver = true;
+      clearAvailable();
+    });
+
+    buildEmojiPicker();
+  </script>
+</body>
+</html>
